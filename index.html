@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>منصة توبي التعليمية الشاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- AUTH Area -->
+    <div id="authArea" style="padding: 18px;">
+        <div class="auth-wrap" id="authWrap">
+            <div class="auth-card" id="loginCard">
+                <h2>تسجيل دخول</h2>
+                <small>ادخل رقم الموبايل وكلمة السر علشان تدخل حسابك</small>
+                <div class="field">
+                    <label>رقم الموبايل</label>
+                    <input type="tel" id="loginPhone" placeholder="0112xxxxxxx">
+                </div>
+                <div class="field">
+                    <label>كلمة السر</label>
+                    <input type="password" id="loginPass" placeholder="كلمة السر">
+                </div>
+                <div style="margin-top: 12px; display: flex; gap: 8px;">
+                    <button class="btn btn-primary" onclick="doLogin()">دخول</button>
+                    <button class="btn btn-ghost" onclick="showRegister()">انشاء حساب</button>
+                </div>
+                <div class="small-muted" style="margin-top: 10px">لو نسيت بياناتك متقلقش — بياناتك مخزنة محليًا.</div>
+            </div>
+            <div class="auth-card" id="registerCard" style="display: none;">
+                <h2>انشاء حساب جديد</h2>
+                <small>املأ البيانات دي علشان تقدر تحفظ درجاتك وترفع الايصالات</small>
+                <div class="field">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="regName" placeholder="اسمك">
+                </div>
+                <div class="field">
+                    <label>رقم الموبايل</label>
+                    <input type="tel" id="regPhone" placeholder="0112xxxxxxx">
+                </div>
+                <div class="row" style="margin-top: 8px">
+                    <div style="flex: 1">
+                        <label>كلمة السر</label>
+                        <input type="password" id="regPass" placeholder="كلمة السر">
+                    </div>
+                    <div style="width: 120px">
+                        <label>النوع</label>
+                        <select id="regGender">
+                            <option value="male">ولد</option>
+                            <option value="female">بنت</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>الصف الدراسي</label>
+                    <select id="regClass">
+                        <option value="FIRST">أولى ثانوي</option>
+                        <option value="SECOND">تانية ثانوي</option>
+                        <option value="THIRD">تالتة ثانوي</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>صورة البروفايل (اختياري)</label>
+                    <input type="file" id="regAvatar" accept="image/*">
+                </div>
+                <div style="margin-top: 12px; display: flex; gap: 8px;">
+                    <button class="btn btn-primary" onclick="doRegister()">انشئ حساب</button>
+                    <button class="btn btn-ghost" onclick="showLogin()">الغاء</button>
+                </div>
+                <div class="small-muted" style="margin-top: 8px">لو رجعت بعد تسجيل خروج هتلاقي حسابك موجود.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP -->
+    <div id="app" class="app" aria-hidden="true">
+        <div class="sticker" aria-hidden="true">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" alt="bot sticker">
+        </div>
+        <div class="topbar">
+            <div class="brand">
+                <h1>منصة توبي التعليمية الشاملة</h1>
+                <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+            </div>
+            <div class="userbox">
+                <div id="welcome" class="muted">أهلاً</div>
+                <div class="avatar" id="topAvatar"><img src="" alt="avatar"></div>
+                <button class="logout-btn" onclick="doLogout()">تسجيل خروج</button>
+            </div>
+        </div>
+        <div class="main-wrap">
+            <main>
+                <div class="neon-frame">
+                    <h2 class="text-2xl md:text-3xl font-bold text-neon-purple">
+                        أهلاً بك في منصة توبي التعليمية الشاملة المجانية
+                    </h2>
+                    <p class="text-lg text-neon-green mt-2">
+                        بالتعاون مع مس جهاد المصري وسنتر فيوتشر
+                    </p>
+                </div>
+                <div class="grid-cards">
+                    <a href="teachers.html" class="section-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h4>المدرسين</h4>
+                    </a>
+                    <a href="schedule.html" class="section-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h4>المواعيد</h4>
+                    </a>
+                    <a href="videos.html" class="section-card">
+                        <i class="fas fa-video"></i>
+                        <h4>فيديوهات الشرح</h4>
+                    </a>
+                    <a href="notes.html" class="section-card">
+                        <i class="fas fa-book"></i>
+                        <h4>الحجز والمذكرات</h4>
+                    </a>
+                    <a href="exams.html" class="section-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>الامتحانات</h4>
+                    </a>
+                    <a href="leaders.html" class="section-card">
+                        <i class="fas fa-trophy"></i>
+                        <h4>الأوائل</h4>
+                    </a>
+                </div>
+                <section class="content">
+                    <h3>مرحبا بك في منصة توبي التعليمية</h3>
+                    <p class="muted">اختار قسم من الأقسام أعلاه لتبدأ</p>
+                    <div style="margin-top: 12px" class="grid-cards">
+                        <div class="card content">
+                            <h4>المذكرة</h4>
+                            <img src="https://files.catbox.moe/3axqbs.jpg" alt="note" style="width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6)">
+                            <div class="muted" style="margin-top: 8px">سعر الحصة: 50 جنيه • للحجز اضغط على "الحجز والمذكرات"</div>
+                        </div>
+                        <div class="card content">
+                            <h4>معلومة سريعة</h4>
+                            <p class="muted">المذكرة دي بتجمع أسئلة من كتب مشهورة ومراجعات مركزة.</p>
+                        </div>
+                        <div class="card content">
+                            <h4>نصيحة</h4>
+                            <p class="muted">راجع بخطوات منتظمة ودوّر على نقاط الضعف وركز عليها.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>

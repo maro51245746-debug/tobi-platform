@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>الحجز والمذكرات - منصة توبي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <div class="sticker" aria-hidden="true">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" alt="bot sticker">
+        </div>
+        <div class="topbar">
+            <div class="brand">
+                <h1>منصة توبي التعليمية الشاملة</h1>
+                <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+            </div>
+            <div class="userbox">
+                <div id="welcome" class="muted">أهلاً</div>
+                <div class="avatar" id="topAvatar"><img src="" alt="avatar"></div>
+                <button class="logout-btn" onclick="doLogout()">تسجيل خروج</button>
+            </div>
+        </div>
+        <div class="main-wrap">
+            <main>
+                <div class="neon-frame">
+                    <h2 class="text-2xl md:text-3xl font-bold text-neon-purple">الحجز والمذكرات</h2>
+                    <p class="text-lg text-neon-green mt-2">احجز المذكرات أو الحصص الدراسية</p>
+                </div>
+                <section class="content">
+                    <h3>الحجز والمذكرات</h3>
+                    <div class="field">
+                        <label>اختر الصف الدراسي</label>
+                        <select id="noteClass">
+                            <option value="FIRST">أولى ثانوي</option>
+                            <option value="SECOND">تانية ثانوي</option>
+                            <option value="THIRD">تالتة ثانوي</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>اختر المادة</label>
+                        <select id="subject">
+                            <option value="arabic">عربي</option>
+                            <option value="english">إنجليزي</option>
+                            <option value="french">فرنسي</option>
+                            <option value="chemistry">كيمياء</option>
+                        </select>
+                    </div>
+                    <div class="grid-cards">
+                        <div class="card">
+                            <h4>مذكرة كيمياء</h4>
+                            <img src="https://files.catbox.moe/3axqbs.jpg" alt="note" style="width: 100%">
+                            <div class="muted" style="margin-top: 8px">السعر: 50 جنيه</div>
+                            <div style="margin-top: 8px">
+                                <button class="btn btn-primary" onclick="openPaymentPopup()">احجز أونلاين</button>
+                                <button class="btn btn-ghost" onclick="alert('العنوان: سنتر فيوتشر، القاهرة\nالمواعيد: 10 ص - 6 م\nالسعر: 50 جنيه')">حجز من السنتر</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <!-- Payment Popup -->
+        <div id="paymentOverlay" style="display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.6); align-items: center; justify-content: center; z-index: 300">
+            <div style="width: 92%; max-width: 520px; background: var(--dark-bg); border-radius: 12px; padding: 18px; border: 1px solid var(--neon-purple)">
+                <h3 style="margin: 0 0 8px; color: var(--neon-purple)">خطوات الدفع</h3>
+                <div style="color: var(--neon-blue); font-size: 13px; margin-bottom: 8px">حوّل على الرقم الظاهر تحت ثم ارفع سكرين التحويل علشان نولّد لك كود الحجز.</div>
+                <div style="margin-top: 8px">
+                    <label style="display: block; color: var(--neon-blue); font-size: 13px">القسم</label>
+                    <select id="paySection" style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); color: #fff;">
+                        <option value="FIRST">أولى ثانوي</option>
+                        <option value="SECOND">تانية ثانوي</option>
+                        <option value="THIRD" selected>تالتة ثانوي</option>
+                    </select>
+                </div>
+                <div style="margin-top: 8px">
+                    <label style="display: block; color: var(--neon-blue); font-size: 13px">طريقة الدفع</label>
+                    <select id="payMethodSelect" style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); color: #fff;">
+                        <option value="VodafoneCash">فودافون كاش</option>
+                        <option value="EtisalatCash">اتصالات كاش</option>
+                        <option value="OrangeCash">اورانج كاش</option>
+                        <option value="Bank">تحويل بنكي</option>
+                    </select>
+                </div>
+                <div style="margin-top: 10px; display: flex; gap: 10px; align-items: center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/888/888859.png" alt="vod" style="width: 36px">
+                    <div style="color: var(--neon-blue)">حوّل على هذا الرقم: <strong id="fixedReceiver">01024958583</strong></div>
+                </div>
+                <div style="margin-top: 10px">
+                    <label style="display: block; color: var(--neon-blue); font-size: 13px">رقم اللي حول</label>
+                    <input id="payPayer" type="tel" placeholder="0112xxxxxxx" style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); color: #fff">
+                </div>
+                <div style="margin-top: 8px">
+                    <label style="display: block; color: var(--neon-blue); font-size: 13px">المبلغ (جنيه)</label>
+                    <input id="payAmount" type="number" min="1" value="50" style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); color: #fff">
+                </div>
+                <div style="margin-top: 8px">
+                    <label style="display: block; color: var(--neon-blue); font-size: 13px">ارفع سكرين التحويل</label>
+                    <input id="payScreenshot" type="file" accept="image/*" style="color: #fff">
+                </div>
+                <div style="margin-top: 12px; display: flex; gap: 8px; justify-content: flex-end">
+                    <button class="btn" onclick="closePayment()" style="background: transparent; color: var(--neon-blue); border: 1px solid rgba(255, 255, 255, 0.06)">الغاء</button>
+                    <button class="btn btn-primary" onclick="submitPayment()">ارسال الإيصال وتوليد الكود</button>
+                </div>
+                <div id="payResult" style="display: none; margin-top: 10px">
+                    <div style="background: linear-gradient(90deg, rgba(139, 92, 246, 0.06), rgba(59, 130, 246, 0.03)); padding: 10px; border-radius: 8px; color: #fff">
+                        <div class="muted">كود الحجز:</div>
+                        <div id="payCode" style="font-weight: 900; font-size: 18px; color: #fff"></div>
+                        <div id="payMeta" class="muted" style="margin-top: 6px"></div>
+                    </div>
+                    <div style="margin-top: 8px; display: flex; gap: 8px; justify-content: flex-end">
+                        <button class="btn" onclick="copyPayCode()" style="background: rgba(255, 255, 255, 0.06); color: #fff">انسخ الكود</button>
+                        <button class="btn" id="payWaBtn" onclick="openPayWhatsApp()" style="background: var(--neon-green); color: #021018">ابعت الكود على واتساب</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>

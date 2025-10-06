@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>المدرسين - منصة توبي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <div class="sticker" aria-hidden="true">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" alt="bot sticker">
+        </div>
+        <div class="topbar">
+            <div class="brand">
+                <h1>منصة توبي التعليمية الشاملة</h1>
+                <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+            </div>
+            <div class="userbox">
+                <div id="welcome" class="muted">أهلاً</div>
+                <div class="avatar" id="topAvatar"><img src="" alt="avatar"></div>
+                <button class="logout-btn" onclick="doLogout()">تسجيل خروج</button>
+            </div>
+        </div>
+        <div class="main-wrap">
+            <main>
+                <div class="neon-frame">
+                    <h2 class="text-2xl md:text-3xl font-bold text-neon-purple">المدرسين</h2>
+                    <p class="text-lg text-neon-green mt-2">تعرف على فريق المدرسين المتميز</p>
+                </div>
+                <section class="content">
+                    <h3>قائمة المدرسين</h3>
+                    <p class="muted">اختر المادة لعرض المدرسين المتخصصين</p>
+                    <div class="field">
+                        <label>اختر المادة</label>
+                        <select id="subject">
+                            <option value="arabic">عربي</option>
+                            <option value="english">إنجليزي</option>
+                            <option value="french">فرنسي</option>
+                            <option value="chemistry">كيمياء</option>
+                        </select>
+                    </div>
+                    <div class="grid-cards">
+                        <div class="card content">
+                            <img src="https://via.placeholder.com/150" alt="teacher" style="width: 100%; border-radius: 8px;">
+                            <h4>معلم أول لغة عربية</h4>
+                            <p class="muted">متخصص في تدريس اللغة العربية للصف الثالث الثانوي</p>
+                        </div>
+                        <div class="card content">
+                            <img src="https://via.placeholder.com/150" alt="teacher" style="width: 100%; border-radius: 8px;">
+                            <h4>مدرس اللغة الإنجليزية</h4>
+                            <p class="muted">خبرة في تدريس الإنجليزية لجميع المراحل</p>
+                        </div>
+                        <div class="card content">
+                            <img src="https://via.placeholder.com/150" alt="teacher" style="width: 100%; border-radius: 8px;">
+                            <h4>مدرس اللغة الفرنسية</h4>
+                            <p class="muted">تدريس الفرنسية بطريقة تفاعلية</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>
